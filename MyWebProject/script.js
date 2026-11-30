@@ -1,4 +1,3 @@
-
 // ===================================
 // NEON GLOW — PRODUCT DATABASE
 // ===================================
@@ -6,92 +5,92 @@
 const products = [
     {
         id: 1,
-        name: "Cyber Pink Jacket",
-        category: "clothes",
-        categoryName: "FASHION",
+        name: 'Cyber Pink Jacket',
+        category: 'clothes',
+        categoryName: 'FASHION',
         price: 28900,
-        image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600",
-        tag: "NEW"
+        image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600',
+        tag: 'NEW',
     },
     {
         id: 2,
-        name: "Black Streetwear",
-        category: "clothes",
-        categoryName: "FASHION",
+        name: 'Black Streetwear',
+        category: 'clothes',
+        categoryName: 'FASHION',
         price: 19500,
-        image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600",
-        tag: "HOT"
+        image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600',
+        tag: 'HOT',
     },
     {
         id: 3,
-        name: "Neon Beauty Set",
-        category: "beauty",
-        categoryName: "BEAUTY",
+        name: 'Neon Beauty Set',
+        category: 'beauty',
+        categoryName: 'BEAUTY',
         price: 12500,
-        image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600",
-        tag: "NEW"
+        image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600',
+        tag: 'NEW',
     },
     {
         id: 4,
-        name: "Luxury Perfume",
-        category: "beauty",
-        categoryName: "BEAUTY",
+        name: 'Luxury Perfume',
+        category: 'beauty',
+        categoryName: 'BEAUTY',
         price: 22000,
-        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=600",
-        tag: "BESTSELLER"
+        image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=600',
+        tag: 'BESTSELLER',
     },
     {
         id: 5,
-        name: "Cyber Sunglasses",
-        category: "accessories",
-        categoryName: "ACCESSORIES",
+        name: 'Cyber Sunglasses',
+        category: 'accessories',
+        categoryName: 'ACCESSORIES',
         price: 8900,
-        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600",
-        tag: "TREND"
+        image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600',
+        tag: 'TREND',
     },
     {
         id: 6,
-        name: "Silver Necklace",
-        category: "accessories",
-        categoryName: "ACCESSORIES",
+        name: 'Silver Necklace',
+        category: 'accessories',
+        categoryName: 'ACCESSORIES',
         price: 14500,
-        image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600",
-        tag: "NEW"
+        image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600',
+        tag: 'NEW',
     },
     {
         id: 7,
-        name: "Pink Fashion Dress",
-        category: "clothes",
-        categoryName: "FASHION",
+        name: 'Pink Fashion Dress',
+        category: 'clothes',
+        categoryName: 'FASHION',
         price: 31500,
-        image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600",
-        tag: "HOT"
+        image: 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600',
+        tag: 'HOT',
     },
     {
         id: 8,
-        name: "Glow Skin Cream",
-        category: "beauty",
-        categoryName: "BEAUTY",
+        name: 'Glow Skin Cream',
+        category: 'beauty',
+        categoryName: 'BEAUTY',
         price: 7600,
-        image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600",
-        tag: "POPULAR"
-    }
+        image: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600',
+        tag: 'POPULAR',
+    },
 ];
 
 // ===================================
 // VARIABLES
 // ===================================
 
-let selectedCategory = "all";
+let selectedCategory = 'all';
 
-let cart = JSON.parse(localStorage.getItem("neonCart")) || [];
+let cart = JSON.parse(localStorage.getItem('neonCart')) || [];
 
 // ===================================
 // PRICE FORMAT
 // ===================================
 
 function formatPrice(price) {
-    return price.toLocaleString("ru-RU") + " ₸";
+    return price.toLocaleString('ru-RU') + ' ₸';
 }
 
 // ===================================
@@ -99,16 +98,13 @@ function formatPrice(price) {
 // ===================================
 
 function displayProducts() {
+    const grid = document.getElementById('product-grid');
+    const searchValue = document.getElementById('search').value.toLowerCase();
+    const sortValue = document.getElementById('sort').value;
 
-    const grid = document.getElementById("product-grid");
-    const searchValue = document.getElementById("search").value.toLowerCase();
-    const sortValue = document.getElementById("sort").value;
-
-    let filteredProducts = products.filter(product => {
-
+    let filteredProducts = products.filter((product) => {
         const matchesCategory =
-            selectedCategory === "all" ||
-            product.category === selectedCategory;
+            selectedCategory === 'all' || product.category === selectedCategory;
 
         const matchesSearch =
             product.name.toLowerCase().includes(searchValue) ||
@@ -119,22 +115,22 @@ function displayProducts() {
 
     // SORTING
 
-    if (sortValue === "cheap") {
+    if (sortValue === 'cheap') {
         filteredProducts.sort((a, b) => a.price - b.price);
     }
 
-    if (sortValue === "expensive") {
+    if (sortValue === 'expensive') {
         filteredProducts.sort((a, b) => b.price - a.price);
     }
 
-    if (sortValue === "name") {
+    if (sortValue === 'name') {
         filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
     }
 
     // PRODUCT COUNT
 
-    document.getElementById("product-total").textContent =
-        filteredProducts.length + " PRODUCTS";
+    document.getElementById('product-total').textContent =
+        filteredProducts.length + ' PRODUCTS';
 
     // EMPTY RESULT
 
@@ -149,7 +145,9 @@ function displayProducts() {
 
     // PRODUCT CARDS
 
-    grid.innerHTML = filteredProducts.map(product => `
+    grid.innerHTML = filteredProducts
+        .map(
+            (product) => `
         <article class="product-card">
 
             <div class="product-image">
@@ -181,50 +179,47 @@ function displayProducts() {
 
             </div>
         </article>
-    `).join("");
+    `,
+        )
+        .join('');
 }
 
 // ===================================
 // CATEGORY FILTERS
 // ===================================
 
-document.querySelectorAll(".category-card").forEach(button => {
+document.querySelectorAll('.category-card').forEach((button) => {
+    button.addEventListener('click', () => {
+        document
+            .querySelectorAll('.category-card')
+            .forEach((item) => item.classList.remove('active'));
 
-    button.addEventListener("click", () => {
-
-        document.querySelectorAll(".category-card")
-            .forEach(item => item.classList.remove("active"));
-
-        button.classList.add("active");
+        button.classList.add('active');
 
         selectedCategory = button.dataset.category;
 
         displayProducts();
     });
-
 });
 
 // ===================================
 // SEARCH
 // ===================================
 
-document.getElementById("search")
-    .addEventListener("input", displayProducts);
+document.getElementById('search').addEventListener('input', displayProducts);
 
 // ===================================
 // SORTING
 // ===================================
 
-document.getElementById("sort")
-    .addEventListener("change", displayProducts);
+document.getElementById('sort').addEventListener('change', displayProducts);
 
 // ===================================
 // SAVE CART
 // ===================================
 
 function saveCart() {
-
-    localStorage.setItem("neonCart", JSON.stringify(cart));
+    localStorage.setItem('neonCart', JSON.stringify(cart));
 
     updateCart();
 }
@@ -234,22 +229,20 @@ function saveCart() {
 // ===================================
 
 function addToCart(id) {
+    const product = products.find((item) => item.id === id);
 
-    const product = products.find(item => item.id === id);
-
-    const existingProduct = cart.find(item => item.id === id);
+    const existingProduct = cart.find((item) => item.id === id);
 
     if (existingProduct) {
         existingProduct.quantity++;
     } else {
         cart.push({
             ...product,
-            quantity: 1
+            quantity: 1,
         });
     }
 
     saveCart();
-
 }
 
 // ===================================
@@ -257,25 +250,23 @@ function addToCart(id) {
 // ===================================
 
 function updateCart() {
+    const cartItems = document.getElementById('cart-items');
 
-    const cartItems = document.getElementById("cart-items");
+    const cartCount = document.getElementById('cart-count');
 
-    const cartCount = document.getElementById("cart-count");
-
-    const cartTotal = document.getElementById("cart-total");
+    const cartTotal = document.getElementById('cart-total');
 
     // TOTAL QUANTITY
 
-    const totalQuantity = cart.reduce(
-        (sum, item) => sum + item.quantity, 0
-    );
+    const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
 
     cartCount.textContent = totalQuantity;
 
     // TOTAL PRICE
 
     const totalPrice = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity, 0
+        (sum, item) => sum + item.price * item.quantity,
+        0,
     );
 
     cartTotal.textContent = formatPrice(totalPrice);
@@ -283,7 +274,6 @@ function updateCart() {
     // EMPTY CART
 
     if (cart.length === 0) {
-
         cartItems.innerHTML = `
             <div class="cart-empty">
                 <h3>ТВОЯ КОРЗИНА ПУСТА</h3>
@@ -296,7 +286,9 @@ function updateCart() {
 
     // CART PRODUCTS
 
-    cartItems.innerHTML = cart.map(item => `
+    cartItems.innerHTML = cart
+        .map(
+            (item) => `
 
         <div class="cart-item">
 
@@ -331,7 +323,9 @@ function updateCart() {
 
         </div>
 
-    `).join("");
+    `,
+        )
+        .join('');
 }
 
 // ===================================
@@ -339,15 +333,14 @@ function updateCart() {
 // ===================================
 
 function changeQuantity(id, amount) {
-
-    const product = cart.find(item => item.id === id);
+    const product = cart.find((item) => item.id === id);
 
     if (!product) return;
 
     product.quantity += amount;
 
     if (product.quantity <= 0) {
-        cart = cart.filter(item => item.id !== id);
+        cart = cart.filter((item) => item.id !== id);
     }
 
     saveCart();
@@ -358,8 +351,7 @@ function changeQuantity(id, amount) {
 // ===================================
 
 function removeFromCart(id) {
-
-    cart = cart.filter(item => item.id !== id);
+    cart = cart.filter((item) => item.id !== id);
 
     saveCart();
 }
@@ -369,14 +361,11 @@ function removeFromCart(id) {
 // ===================================
 
 function toggleCart() {
-
-    document.getElementById("cart-overlay")
-        .classList.toggle("open");
+    document.getElementById('cart-overlay').classList.toggle('open');
 }
 
 function closeCart(event) {
-
-    if (event.target.id === "cart-overlay") {
+    if (event.target.id === 'cart-overlay') {
         toggleCart();
     }
 }
@@ -386,22 +375,23 @@ function closeCart(event) {
 // ===================================
 
 function checkout() {
-
     if (cart.length === 0) {
-        alert("Твоя корзина пока пуста!");
+        alert('Твоя корзина пока пуста!');
         return;
     }
 
     const total = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity, 0
+        (sum, item) => sum + item.price * item.quantity,
+        0,
     );
 
     alert(
-        "Спасибо за заказ в NEON GLOW! ♡\n\n" +
-        "Количество товаров: " +
-        cart.reduce((sum, item) => sum + item.quantity, 0) +
-        "\nСумма заказа: " + formatPrice(total) +
-        "\n\nЭто демонстрационный заказ."
+        'Спасибо за заказ в NEON GLOW! ♡\n\n' +
+            'Количество товаров: ' +
+            cart.reduce((sum, item) => sum + item.quantity, 0) +
+            '\nСумма заказа: ' +
+            formatPrice(total) +
+            '\n\nЭто демонстрационный заказ.',
     );
 
     cart = [];
