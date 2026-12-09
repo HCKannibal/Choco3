@@ -6,7 +6,7 @@ const products = [
     {
         id: 1,
         name: 'Cyber Pink Jacket',
-        categy: 'clothes',
+        category: 'clothes',
         categoryName: 'FASHION',
         price: 28900,
         image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600',
